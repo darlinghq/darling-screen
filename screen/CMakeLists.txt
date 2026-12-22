@@ -2,6 +2,11 @@ project(screen)
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -nostdinc")
 
+if(CMAKE_C_COMPILER_ID STREQUAL "Clang" AND NOT CMAKE_C_COMPILER_VERSION VERSION_LESS "15")
+	# K&R definitions and empty-parens declarations in vendored screen are valid before C23
+	add_compile_options(-Wno-deprecated-non-prototype)
+endif()
+
 add_compile_definitions(
 	RUN_LOGIN
 )
